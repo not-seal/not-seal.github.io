@@ -307,16 +307,6 @@ made by redlua!!
     return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   }
 
-  document.getElementById('btn-settings').addEventListener('click', () => {
-    const repo = prompt('GitHub repo (owner/name):', cfg.repo || '');
-    if (repo == null) return;
-    const branch = prompt('Branch:', cfg.branch || 'main');
-    if (branch == null) return;
-    localStorage.setItem('seal.repo', repo.trim());
-    localStorage.setItem('seal.branch', branch.trim());
-    cfg = { repo: repo.trim(), branch: branch.trim() };
-    loadTree();
-  });
 
   document.getElementById('btn-reload').addEventListener('click', loadTree);
 
